@@ -25,6 +25,8 @@ gem "standard", require: false
 # generate rbs files
 if RUBY_VERSION >= "3.1.0"
   gem "rbs-trace", require: false
+  # rbs-trace 0.7.0 still references Prism::MissingNode, which Prism 2 removed.
+  gem "prism", "< 2.0", require: false
   gem "rbs-inline", require: false
   # rbs 4.0 made :lower_bound a required keyword on RBS::AST::TypeParam,
   # which rbs-inline 0.13.0 does not pass. Pin until rbs-inline catches up.
